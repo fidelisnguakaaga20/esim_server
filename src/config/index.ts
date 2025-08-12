@@ -13,4 +13,5 @@ export const configs = {
   USER_EMAIL: process.env.USER_EMAIL,
   APP_PASSWORD: process.env.APP_PASSWORD,
   FRONTEND_URL: process.env.FRONTEND_URL,
+  COMPANY_NAME: process.env.COMPANY_NAME,
 };

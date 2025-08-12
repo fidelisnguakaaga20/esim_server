@@ -1,4 +1,3 @@
-// src/utils/auth.ts
 import jwt from 'jsonwebtoken';
 import type { Request } from 'express';
 

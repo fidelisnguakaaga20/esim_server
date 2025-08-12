@@ -27,18 +27,3 @@ const StartServer = async () => {
 };
 
 StartServer();
-
-// "start": "nodemon index.ts"
-
-//   "scripts": {
-//     "test": "echo \"Error: no test specified\" && exit 1",
-//     "start": "nodemon --watch './' --ext ts --exec ts-node src/app.ts",
-//     "dev": "nodemon"
-//   },
-
-//  "scripts": {
-//     "dev": "nodemon --exec tsx ./src/server.ts",
-//     "start": "ts-node ./src/server.ts",
-//     "build": "tsc",
-//     "serve": "node ./dist/server.js"
-//   },

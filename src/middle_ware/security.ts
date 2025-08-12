@@ -1,4 +1,3 @@
-// src/middlewares/security.ts
 import helmet from 'helmet';
 import type { RequestHandler } from 'express';
 
