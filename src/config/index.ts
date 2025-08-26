@@ -4,7 +4,7 @@ dotenv.config();
 export const configs = {
   PORT: process.env.PORT,
   DB_URL: process.env.MONGODB_URI,
-  JWT_SECRET: process.env.JWT_SECRET,
+  JWT_SECRET: process.env.JWT_SECRET!,
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
   GOOGLE_CALLBACK_URL: process.env.GOOGLE_CALLBACK_URL,
@@ -14,4 +14,7 @@ export const configs = {
   APP_PASSWORD: process.env.APP_PASSWORD,
   FRONTEND_URL: process.env.FRONTEND_URL,
   COMPANY_NAME: process.env.COMPANY_NAME,
+  ESIM_THIRD_PARTY: process.env.ESIM_THIRD_PARTY,
+  TIMEOUT: process.env.TIMEOUT,
+  RETRIES: process.env.RETRIES,
 };

@@ -2,7 +2,7 @@
   "name": "esim",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "index.ts",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "nodemon --watch './' --ext ts --exec ts-node src/app.ts",
@@ -38,13 +38,16 @@
   "license": "MIT",
   "dependencies": {
     "@elastic/elasticsearch": "^9.1.0",
+    "@types/aws-lambda": "^8.10.152",
     "@types/cors": "^2.8.19",
     "@types/express-fileupload": "^1.5.1",
     "@types/express-session": "^1.18.2",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/passport": "^1.0.17",
     "@types/passport-google-oauth20": "^2.0.16",
+    "aws-lambda": "^1.0.7",
     "axios": "^1.11.0",
+    "axios-retry": "^4.5.0",
     "bcryptjs": "^3.0.2",
     "connect-mongo": "^5.1.0",
     "connect-redis": "^9.0.0",
@@ -68,6 +71,7 @@
     "otp-generator": "^4.0.1",
     "passport": "^0.7.0",
     "passport-google-oauth20": "^2.0.0",
+    "serverless-http": "^3.2.0",
     "winston": "^3.17.0",
     "winston-mongodb": "^7.0.0",
     "zod": "^4.0.15"
