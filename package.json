@@ -6,7 +6,12 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "nodemon --watch './' --ext ts --exec ts-node src/app.ts",
-    "dev": "tsx watch index.ts"
+    "dev": "tsx watch index.ts",
+    "build": "tsc",
+    "cdk:deploy": "npm run build && cdk deploy --all",
+    "cdk:destroy": "cdk destroy --all",
+    "cdk:diff": "cdk diff --all",
+    "cdk:synth": "cdk synth"
   },
   "type": "module",
   "keywords": [
@@ -81,6 +86,9 @@
     "@types/node": "^24.2.0",
     "@types/nodemailer": "^6.4.17",
     "@types/otp-generator": "^4.0.2",
+    "aws-cdk-lib": "^2.212.0",
+    "constructs": "^10.4.2",
+    "jest": "^30.0.5",
     "ts-node": "^10.9.2",
     "tsx": "^4.20.3",
     "typescript": "^5.9.2"

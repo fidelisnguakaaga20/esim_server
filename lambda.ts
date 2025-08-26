@@ -1,13 +1,54 @@
-// lambda.ts - Lambda handler file with TypeScript
 import serverlessHttp from 'serverless-http';
 import type {
-  Handler,
   APIGatewayProxyEvent,
   APIGatewayProxyResult,
   Context,
 } from 'aws-lambda';
-import app from './index'; // Your main Express app file (will be compiled to .js)
 
-// Wrap your Express app for Lambda with proper typing
-export const handler: Handler<APIGatewayProxyEvent, APIGatewayProxyResult> =
-  serverlessHttp(app);
+import { createApp } from './index.js';
+
+// Option 2: If you kept index.ts unchanged and created src/create-app.ts
+// import { getConfiguredApp } from './src/create-app.js';
+
+let handler: any = null;
+
+export const lambdaHandler = async (
+  event: APIGatewayProxyEvent,
+  context: Context
+): Promise<APIGatewayProxyResult> => {
+  if (!handler) {
+    try {
+      console.log('🔄 Initializing Lambda handler...');
+
+      const app = await createApp();
+
+      // Option 2: Using separate create-app.ts (uncomment if using this approach)
+      // const app = await getConfiguredApp();
+
+      handler = serverlessHttp(app, {
+        binary: ['image/*', 'application/*', 'font/*'],
+        request: (request: any, event: any, context: any) => {
+          console.log(`📥 ${request.method} ${request.path}`);
+        },
+        response: (response: any, event: any, context: any) => {
+          response.headers = {
+            ...response.headers,
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,PATCH,OPTIONS',
+            'Access-Control-Allow-Headers':
+              'Content-Type,Authorization,X-Requested-With',
+          };
+        },
+      });
+
+      console.log('✅ Lambda handler initialized successfully');
+    } catch (error) {
+      console.error('❌ Failed to initialize Lambda handler:', error);
+      throw error;
+    }
+  }
+
+  return handler(event, context);
+};
+
+export { lambdaHandler as handler };
