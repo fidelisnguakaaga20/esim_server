@@ -13,7 +13,7 @@ const logger = createLogger({
     new transports.File({ filename: 'logs/combined.log' }),
     new transports.MongoDB({
       level: 'error',
-      db: configs.DB_URL as string,
+      db: configs.MONGODB_URI as string,
       options: { useUnifiedTopology: true },
       collection: 'log_errors',
     }),

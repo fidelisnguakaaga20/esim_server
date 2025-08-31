@@ -1,11 +1,11 @@
 import mongoose from 'mongoose';
 import { configs } from '.';
 
-const { DB_URL } = configs;
+const { MONGODB_URI } = configs;
 
 const connect_db = async (): Promise<void> => {
   try {
-    await mongoose.connect(DB_URL as string);
+    await mongoose.connect(MONGODB_URI as string);
 
     console.log('✅ Database connected successfully');
   } catch (e) {

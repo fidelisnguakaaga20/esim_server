@@ -3,7 +3,7 @@ dotenv.config();
 
 export const configs = {
   PORT: process.env.PORT,
-  DB_URL: process.env.MONGODB_URI,
+  MONGODB_URI: process.env.MONGODB_URI,
   JWT_SECRET: process.env.JWT_SECRET!,
   GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
@@ -17,4 +17,8 @@ export const configs = {
   ESIM_THIRD_PARTY: process.env.ESIM_THIRD_PARTY,
   TIMEOUT: process.env.TIMEOUT,
   RETRIES: process.env.RETRIES,
+  AWS_Account_ID: process.env.AWS_Account_ID,
+  CDK_DEFAULT_REGION: process.env.CDK_DEFAULT_REGION,
+  AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
+  AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
 };
