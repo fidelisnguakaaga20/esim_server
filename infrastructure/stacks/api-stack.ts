@@ -98,6 +98,9 @@ export class EsimApiStack extends cdk.Stack {
         // Don't include these in the Lambda package
         externalModules: ['aws-sdk'],
 
+        // Make sure to exclude config files that use dotenv
+        // exclude: ['**/.env*', '**/cdk.json'],
+
         // Install dependencies during bundling
         nodeModules: [
           // Add any native modules that need special handling
@@ -152,7 +155,7 @@ export class EsimApiStack extends cdk.Stack {
     // 🔗 Step 3: Connect API Gateway to Lambda
     // This tells API Gateway to send all requests to your Lambda function
     const lambdaIntegration = new apigateway.LambdaIntegration(apiLambda, {
-      requestTemplates: { 'application/json': '{ "statusCode": "200" }' },
+      //   requestTemplates: { 'application/json': '{ "statusCode": "200" }' },
       proxy: true, // Enable proxy integration for Express.js
     });
 

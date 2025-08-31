@@ -16,7 +16,7 @@ const env = {
 };
 
 if (!env.region) {
-  env.region = 'us-east-1';
+  env.region = CDK_DEFAULT_REGION || 'us-east-1';
 }
 
 new EsimApiStack(app, 'EsimApiStack', {
