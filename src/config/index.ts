@@ -17,7 +17,7 @@ export const configs = {
   ESIM_THIRD_PARTY: process.env.ESIM_THIRD_PARTY,
   TIMEOUT: process.env.TIMEOUT,
   RETRIES: process.env.RETRIES,
-  AWS_Account_ID: process.env.AWS_Account_ID,
+  AWS_ACCOUNT_ID: process.env.AWS_ACCOUNT_ID,
   CDK_DEFAULT_REGION: process.env.CDK_DEFAULT_REGION,
   AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
   AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,

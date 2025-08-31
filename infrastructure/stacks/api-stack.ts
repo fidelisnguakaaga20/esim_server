@@ -21,7 +21,7 @@ const {
   ESIM_THIRD_PARTY,
   TIMEOUT,
   RETRIES,
-  AWS_Account_ID,
+  AWS_ACCOUNT_ID,
   CDK_DEFAULT_REGION,
   AWS_ACCESS_KEY_ID,
   AWS_SECRET_ACCESS_KEY,
@@ -83,7 +83,7 @@ export class EsimApiStack extends cdk.Stack {
         PORT: '3000', // Not really used in Lambda, but some apps expect it
 
         // aws
-        AWS_Account_ID: AWS_Account_ID || '',
+        AWS_ACCOUNT_ID: AWS_ACCOUNT_ID || '',
         CDK_DEFAULT_REGION: CDK_DEFAULT_REGION || '',
         AWS_ACCESS_KEY_ID: AWS_ACCESS_KEY_ID || '',
         AWS_SECRET_ACCESS_KEY: AWS_SECRET_ACCESS_KEY || '',
