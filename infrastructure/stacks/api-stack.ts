@@ -1,6 +1,7 @@
 import * as cdk from 'aws-cdk-lib';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as apigateway from 'aws-cdk-lib/aws-apigateway';
+import * as iam from 'aws-cdk-lib/aws-iam';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import { NodejsFunction, OutputFormat } from 'aws-cdk-lib/aws-lambda-nodejs';
 import { Construct } from 'constructs';
@@ -21,33 +22,45 @@ const {
   ESIM_THIRD_PARTY,
   TIMEOUT,
   RETRIES,
-  AWS_ACCOUNT_ID,
-  CDK_DEFAULT_REGION,
-  AWS_ACCESS_KEY_ID,
-  AWS_SECRET_ACCESS_KEY,
+  // Remove AWS credentials from Lambda environment
 } = configs;
 
 export class EsimApiStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
-    // 🏗️ Step 1: Create the Lambda Function
-    // Think of this as your server running in the cloud
+    // 🔐 Step 1: Create Lambda Execution Role
+    const lambdaExecutionRole = new iam.Role(this, 'EsimLambdaExecutionRole', {
+      assumedBy: new iam.ServicePrincipal('lambda.amazonaws.com'),
+      description: 'Execution role for Esim API Lambda function',
+      managedPolicies: [
+        iam.ManagedPolicy.fromAwsManagedPolicyName(
+          'service-role/AWSLambdaBasicExecutionRole'
+        ),
+        // Add any additional policies your Lambda needs
+        // iam.ManagedPolicy.fromAwsManagedPolicyName('AmazonS3ReadOnlyAccess'), // Example
+      ],
+    });
+
+    // 🏗️ Step 2: Create the Lambda Function
     const apiLambda = new NodejsFunction(this, 'EsimApiFunction', {
       // Basic settings
       functionName: 'esim-api-function',
-      runtime: lambda.Runtime.NODEJS_20_X, // Latest Node.js
-      architecture: lambda.Architecture.ARM_64, // Faster + cheaper
+      runtime: lambda.Runtime.NODEJS_20_X,
+      architecture: lambda.Architecture.ARM_64,
 
       // Your code location
-      entry: 'lambda.ts', // Points to your lambda.ts file
-      handler: 'handler', // The exported function name
+      entry: 'lambda.ts',
+      handler: 'handler',
 
       // Performance settings
-      timeout: cdk.Duration.seconds(30), // Max 30 seconds per request
-      memorySize: 1024, // 1GB RAM (adjust based on your needs)
+      timeout: cdk.Duration.seconds(30),
+      memorySize: 1024,
 
-      // Environment variables (all your configs)
+      // Use the IAM role instead of access keys
+      role: lambdaExecutionRole,
+
+      // Environment variables (NO AWS credentials)
       environment: {
         NODE_ENV: 'production',
 
@@ -79,47 +92,35 @@ export class EsimApiStack extends cdk.Stack {
         TIMEOUT: TIMEOUT || '30000',
         RETRIES: RETRIES || '3',
 
-        // Lambda-specific (optional)
-        PORT: '3000', // Not really used in Lambda, but some apps expect it
+        // Lambda-specific
+        PORT: '3000',
 
-        // aws
-        AWS_ACCOUNT_ID: AWS_ACCOUNT_ID || '',
-        CDK_DEFAULT_REGION: CDK_DEFAULT_REGION || '',
-        AWS_ACCESS_KEY_ID: AWS_ACCESS_KEY_ID || '',
-        AWS_SECRET_ACCESS_KEY: AWS_SECRET_ACCESS_KEY || '',
+        // AWS region (Lambda gets this automatically, but some apps need it)
+        AWS_REGION: this.region,
+        // DO NOT include AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY
       },
 
-      // Bundling settings (how CDK packages your code)
+      // Bundling settings
       bundling: {
-        minify: true, // Make code smaller
-        sourceMap: false, // Don't need source maps in production
-        target: 'es2022', // Modern JavaScript
-        format: OutputFormat.CJS, // CommonJS format (required for Lambda)
-        // Don't include these in the Lambda package
+        minify: true,
+        sourceMap: false,
+        target: 'es2022',
+        format: OutputFormat.CJS,
         externalModules: ['aws-sdk'],
-
-        // Make sure to exclude config files that use dotenv
-        // exclude: ['**/.env*', '**/cdk.json'],
-
-        // Install dependencies during bundling
-        nodeModules: [
-          // Add any native modules that need special handling
-        ],
+        nodeModules: [],
       },
 
       // Logging settings
-      logRetention: logs.RetentionDays.ONE_WEEK, // Keep logs for 1 week
+      logRetention: logs.RetentionDays.ONE_WEEK,
     });
 
-    // 🌐 Step 2: Create API Gateway (The public URL for your API)
-    // Think of this as the front door to your Lambda function
+    // 🌐 Step 3: Create API Gateway
     const api = new apigateway.RestApi(this, 'EsimApi', {
       restApiName: 'Esim API',
       description: 'API for Esim application',
 
-      // CORS settings (allows browsers to call your API)
       defaultCorsPreflightOptions: {
-        allowOrigins: apigateway.Cors.ALL_ORIGINS, // In production, specify your frontend domain
+        allowOrigins: apigateway.Cors.ALL_ORIGINS,
         allowMethods: apigateway.Cors.ALL_METHODS,
         allowHeaders: [
           'Content-Type',
@@ -129,65 +130,34 @@ export class EsimApiStack extends cdk.Stack {
           'X-Amz-Security-Token',
           'X-Amz-User-Agent',
         ],
-        allowCredentials: true, // For sessions/cookies if needed
+        allowCredentials: true,
       },
 
-      // Deploy automatically
       deploy: true,
       deployOptions: {
-        stageName: 'prod', // Your API will be at /prod/
+        stageName: 'prod',
         description: 'Production deployment of Esim API',
-
-        // throttle: {
-        //   rateLimit: 1000, // Requests per second
-        //   burstLimit: 2000, // Burst capacity
-        // },
         methodOptions: {
           '/*/*': {
-            // Apply to all methods and paths
-            throttlingRateLimit: 1000, // Requests per second
-            throttlingBurstLimit: 2000, // Burst capacity
+            throttlingRateLimit: 1000,
+            throttlingBurstLimit: 2000,
           },
         },
       },
     });
 
-    // 🔗 Step 3: Connect API Gateway to Lambda
-    // This tells API Gateway to send all requests to your Lambda function
+    // 🔗 Step 4: Connect API Gateway to Lambda
     const lambdaIntegration = new apigateway.LambdaIntegration(apiLambda, {
-      //   requestTemplates: { 'application/json': '{ "statusCode": "200" }' },
-      proxy: true, // Enable proxy integration for Express.js
+      proxy: true,
     });
 
-    // Route all requests to Lambda
-    api.root.addMethod('ANY', lambdaIntegration); // Handle / route
+    api.root.addMethod('ANY', lambdaIntegration);
     api.root.addProxy({
-      defaultIntegration: lambdaIntegration, // Handle all other routes
+      defaultIntegration: lambdaIntegration,
       anyMethod: true,
     });
 
-    // 📤 Step 4: Output important information
-
-    // 📊 Step 4: Create Usage Plan for better rate limiting (Optional)
-    const usagePlan = api.addUsagePlan('EsimApiUsagePlan', {
-      name: 'Esim API Usage Plan',
-      description: 'Usage plan for Esim API',
-      throttle: {
-        rateLimit: 1000, // Requests per second
-        burstLimit: 2000, // Burst capacity
-      },
-      quota: {
-        limit: 1000000, // 1M requests per month
-        period: apigateway.Period.MONTH,
-      },
-    });
-
-    // Add the stage to the usage plan
-    usagePlan.addApiStage({
-      stage: api.deploymentStage,
-    });
-
-    // These will show up after deployment
+    // 📤 Step 5: Outputs
     new cdk.CfnOutput(this, 'ApiUrl', {
       value: api.url,
       description: '🌍 Your API URL - use this to access your API',
@@ -198,14 +168,14 @@ export class EsimApiStack extends cdk.Stack {
       description: '⚡ Lambda function name',
     });
 
+    new cdk.CfnOutput(this, 'LambdaRoleArn', {
+      value: lambdaExecutionRole.roleArn,
+      description: '🔐 Lambda execution role ARN',
+    });
+
     new cdk.CfnOutput(this, 'Region', {
       value: this.region,
       description: '🌎 AWS region where your API is deployed',
-    });
-
-    new cdk.CfnOutput(this, 'ProdUrl', {
-      value: `${api.url}`,
-      description: '🔗 Direct production URL (same as ApiUrl but clearer)',
     });
   }
 }
