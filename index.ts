@@ -43,6 +43,11 @@ const StartServer = async () => {
 
 export default app;
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// if (import.meta.url === `file://${process.argv[1]}`) {
+//   StartServer();
+// }
+
+// ✅ Run only if executed directly (not when imported by Lambda)
+if (require.main === module) {
   StartServer();
 }
