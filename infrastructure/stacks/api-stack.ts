@@ -96,7 +96,7 @@ export class EsimApiStack extends cdk.Stack {
         PORT: '3000',
 
         // AWS region (Lambda gets this automatically, but some apps need it)
-        AWS_REGION: this.region,
+        // AWS_REGION: this.region,
         // DO NOT include AWS_ACCESS_KEY_ID or AWS_SECRET_ACCESS_KEY
       },
 
