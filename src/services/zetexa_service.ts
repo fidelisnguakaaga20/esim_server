@@ -42,9 +42,9 @@ export class ZetexaService {
   }
 
   async getCountries(): Promise<Country[]> {
-    if (!this.isAuthenticated()) {
-      throw new Error('Not authenticated with Zetexa');
-    }
+    // if (!this.isAuthenticated()) {
+    //   throw new Error('Not authenticated with Zetexa');
+    // }
 
     const response = await this.http.instance.get<Country[]>(
       '/v1/Countries-List'
