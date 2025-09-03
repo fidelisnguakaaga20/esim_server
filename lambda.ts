@@ -36,7 +36,7 @@ export const lambdaHandler = async (
         response: (response: any, event: any, context: any) => {
           response.headers = {
             ...response.headers,
-            'Content-Type': 'application/json', // ✅ always JSON
+            // 'Content-Type': 'application/json', // ✅ always JSON
             'Access-Control-Allow-Origin': '*',
             'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,PATCH,OPTIONS',
             'Access-Control-Allow-Headers':
