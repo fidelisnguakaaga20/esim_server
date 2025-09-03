@@ -44,21 +44,22 @@ export const lambdaHandler = async (
       console.log('✅ Lambda handler initialized successfully');
     } catch (error) {
       console.error('❌ Failed to initialize Lambda handler:', error);
-      // throw error;
       console.error('Lambda Error:', error);
 
-      return {
-        statusCode: 500,
-        headers: {
-          'Content-Type': 'application/json',
-          'Access-Control-Allow-Origin': '*',
-        },
-        body: JSON.stringify({
-          message: 'Internal server error',
-          error: error instanceof Error ? error.message : 'Unknown error',
-          timestamp: new Date().toISOString(),
-        }),
-      };
+      throw error;
+
+      // return {
+      //   statusCode: 500,
+      //   headers: {
+      //     'Content-Type': 'application/json',
+      //     'Access-Control-Allow-Origin': '*',
+      //   },
+      //   body: JSON.stringify({
+      //     message: 'Internal server error',
+      //     error: error instanceof Error ? error.message : 'Unknown error',
+      //     timestamp: new Date().toISOString(),
+      //   }),
+      // };
     }
   }
 
