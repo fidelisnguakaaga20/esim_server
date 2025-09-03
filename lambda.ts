@@ -87,6 +87,15 @@ export const lambdaHandler = async (
     }
   }
 
+  // 🔑 Fix: Ensure JSON body is parsed if it comes as string
+  if (event.body && typeof event.body === 'string') {
+    try {
+      event.body = JSON.parse(event.body);
+    } catch {
+      console.warn('⚠️ Could not parse event.body, leaving as string');
+    }
+  }
+
   return handler(event, context);
 };
 
