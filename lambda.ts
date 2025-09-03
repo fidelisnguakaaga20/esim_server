@@ -38,6 +38,9 @@ export const lambdaHandler = async (
             'Access-Control-Allow-Headers':
               'Content-Type,Authorization,X-Requested-With',
           };
+
+          // ✅ force not base64
+          response.isBase64Encoded = false;
         },
       });
 
@@ -46,7 +49,7 @@ export const lambdaHandler = async (
       console.error('❌ Failed to initialize Lambda handler:', error);
       console.error('Lambda Error:', error);
 
-      throw error;
+      // throw error;
 
       // return {
       //   statusCode: 500,
@@ -60,6 +63,23 @@ export const lambdaHandler = async (
       //     timestamp: new Date().toISOString(),
       //   }),
       // };
+
+      console.error('❌ Failed to initialize Lambda handler:', error);
+      console.error('Lambda Error:', error);
+
+      return {
+        statusCode: 500,
+        headers: {
+          'Content-Type': 'application/json',
+          'Access-Control-Allow-Origin': '*',
+        },
+        body: JSON.stringify({
+          message: 'Internal server error',
+          error: error instanceof Error ? error.message : 'Unknown error',
+          timestamp: new Date().toISOString(),
+        }),
+        isBase64Encoded: false, // ✅ ensure JSON, not Base64
+      };
     }
   }
 
