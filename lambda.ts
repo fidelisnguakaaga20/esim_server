@@ -26,7 +26,8 @@ export const lambdaHandler = async (
       // const app = await getConfiguredApp();
 
       handler = serverlessHttp(app, {
-        binary: ['image/*', 'application/*', 'font/*'],
+        // binary: ['image/*', 'application/*', 'font/*'],
+        binary: ['image/*', 'font/*'],
         request: (request: any, event: any, context: any) => {
           console.log(`📥 ${request.method} ${request.path}`);
         },
