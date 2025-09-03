@@ -30,6 +30,8 @@ export const lambdaHandler = async (
         binary: ['image/*', 'font/*'],
         request: (request: any, event: any, context: any) => {
           console.log(`📥 ${request.method} ${request.path}`);
+          console.log('📥 RAW EVENT BODY:', event.body);
+          console.log(`📥 ${request.method} ${request.path}`);
         },
         response: (response: any, event: any, context: any) => {
           response.headers = {
