@@ -33,18 +33,18 @@ export const lambdaHandler = async (
           console.log('📥 RAW EVENT BODY:', event.body);
           console.log(`📥 ${request.method} ${request.path}`);
 
-          if (
-            event.body &&
-            typeof event.body === 'string' &&
-            event.headers['content-type']?.includes('application/json')
-          ) {
-            try {
-              // Set the parsed body directly on the request
-              request.body = JSON.parse(event.body);
-            } catch (error) {
-              console.warn('⚠️ Could not parse JSON body:', error);
-            }
-          }
+          // if (
+          //   event.body &&
+          //   typeof event.body === 'string' &&
+          //   event.headers['content-type']?.includes('application/json')
+          // ) {
+          //   try {
+          //     // Set the parsed body directly on the request
+          //     request.body = JSON.parse(event.body);
+          //   } catch (error) {
+          //     console.warn('⚠️ Could not parse JSON body:', error);
+          //   }
+          // }
         },
         response: (response: any, event: any, context: any) => {
           response.headers = {
@@ -59,10 +59,6 @@ export const lambdaHandler = async (
           // ✅ force not base64
           response.isBase64Encoded = false;
         },
-        // 🔑 Add provider-specific options
-        provider: 'aws',
-        // 🔑 Ensure JSON bodies are handled correctly
-        basePath: '',
       });
 
       console.log('✅ Lambda handler initialized successfully');

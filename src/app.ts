@@ -15,7 +15,7 @@ import { session_middleware } from './config/session';
 import { Buffer_To_Json } from './middle_ware/buffer_parser';
 
 export const server_app = async (app: Application) => {
-  // app.use(Buffer_To_Json);
+  app.use(Buffer_To_Json);
 
   app.use(express.json());
   app.use(express.json({ limit: '50mb' }));
