@@ -26,12 +26,25 @@ export const lambdaHandler = async (
       // const app = await getConfiguredApp();
 
       handler = serverlessHttp(app, {
-        binary: ['image/*', 'application/*', 'font/*'],
-        // binary: ['image/*', 'font/*'],
+        // binary: ['image/*', 'application/*', 'font/*'],
+        binary: ['image/*', 'font/*'],
         request: (request: any, event: any, context: any) => {
           console.log(`📥 ${request.method} ${request.path}`);
           console.log('📥 RAW EVENT BODY:', event.body);
           console.log(`📥 ${request.method} ${request.path}`);
+
+          if (
+            event.body &&
+            typeof event.body === 'string' &&
+            event.headers['content-type']?.includes('application/json')
+          ) {
+            try {
+              // Set the parsed body directly on the request
+              request.body = JSON.parse(event.body);
+            } catch (error) {
+              console.warn('⚠️ Could not parse JSON body:', error);
+            }
+          }
         },
         response: (response: any, event: any, context: any) => {
           response.headers = {
