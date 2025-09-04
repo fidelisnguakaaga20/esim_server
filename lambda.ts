@@ -16,6 +16,23 @@ export const lambdaHandler = async (
   event: APIGatewayProxyEvent,
   context: Context
 ): Promise<APIGatewayProxyResult> => {
+  // 🔑 Pre-process the event BEFORE serverless-http handles it
+  if (event.body && typeof event.body === 'string') {
+    const contentType =
+      event.headers['content-type'] || event.headers['Content-Type'] || '';
+
+    if (contentType.includes('application/json')) {
+      try {
+        // Parse the JSON and keep it as a string (serverless-http expects string)
+        const parsed = JSON.parse(event.body);
+        event.body = JSON.stringify(parsed); // Ensure it's properly formatted JSON string
+        console.log('✅ Pre-processed JSON body:', parsed);
+      } catch (error) {
+        console.warn('⚠️ Could not pre-process JSON body:', error);
+      }
+    }
+  }
+
   if (!handler) {
     try {
       console.log('🔄 Initializing Lambda handler...');
@@ -32,19 +49,6 @@ export const lambdaHandler = async (
           console.log(`📥 ${request.method} ${request.path}`);
           console.log('📥 RAW EVENT BODY:', event.body);
           console.log(`📥 ${request.method} ${request.path}`);
-
-          if (
-            event.body &&
-            typeof event.body === 'string' &&
-            event.headers['content-type']?.includes('application/json')
-          ) {
-            try {
-              // Set the parsed body directly on the request
-              request.body = JSON.parse(event.body);
-            } catch (error) {
-              console.warn('⚠️ Could not parse JSON body:', error);
-            }
-          }
         },
         response: (response: any, event: any, context: any) => {
           response.headers = {
