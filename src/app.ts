@@ -13,6 +13,10 @@ import type { Request, Response, NextFunction } from 'express';
 import type { Application } from 'express';
 import { session_middleware } from './config/session';
 
+// import fileUpload from 'express-fileupload';
+
+// router.post('/upload', fileUpload(), uploadController);
+
 export const server_app = async (app: Application) => {
   app.use(express.json());
   app.use(express.json({ limit: '50mb' }));
@@ -20,7 +24,7 @@ export const server_app = async (app: Application) => {
   app.use(cors({ origin: '*' }));
   app.use(bodyParser.json({ limit: '50mb' }));
   app.use(bodyParser.urlencoded({ extended: true }));
-  app.use(fileUpload());
+  // app.use(fileUpload());
 
   app.use(session_middleware);
 
