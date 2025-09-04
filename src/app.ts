@@ -22,8 +22,8 @@ export const server_app = async (app: Application) => {
   app.use(express.json({ limit: '50mb' }));
   app.use(express.urlencoded({ extended: true }));
   app.use(cors({ origin: '*' }));
-  app.use(bodyParser.json({ limit: '50mb' }));
-  app.use(bodyParser.urlencoded({ extended: true }));
+  // app.use(bodyParser.json({ limit: '50mb' }));
+  // app.use(bodyParser.urlencoded({ extended: true }));
   // app.use(fileUpload());
 
   app.use(session_middleware);
