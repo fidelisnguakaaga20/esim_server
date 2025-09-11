@@ -3,6 +3,7 @@ import dotenv from 'dotenv';
 import { connect_db } from './src/config/db.js';
 import { server_app } from './src/app.js';
 import { configs } from './src/config/index.js';
+import { stopTokenManager } from './src/jobs/token_manager.js';
 
 dotenv.config();
 
@@ -17,6 +18,17 @@ export const createApp = async (): Promise<express.Application> => {
 
   return app;
 };
+
+// Graceful shutdown
+process.on('SIGINT', () => {
+  stopTokenManager();
+  process.exit();
+});
+
+process.on('SIGTERM', () => {
+  stopTokenManager();
+  process.exit();
+});
 
 // 🚀 For local development (same as your original code)
 const StartServer = async () => {
@@ -51,3 +63,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 // if (require.main === module) {
 //   StartServer();
 // }
+// MONGODB_URI=mongodb+srv://Godfirst:joshua1212@nodeexpressproject.b2bha.mongodb.net/E_SIM?retryWrites=true&w=majority
+// MONGODB_URI=mongodb+srv://Envilon:EnvilonTechX2025@envilon.cg1maur.mongodb.net/E_SIM?retryWrites=true&w=majority

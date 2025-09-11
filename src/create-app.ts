@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import { connect_db } from './config/db.js';
 import { server_app } from './app.js';
+import { stopTokenManager } from './jobs/token_manager.js';
 
 // Configure environment
 dotenv.config();
@@ -24,6 +25,17 @@ export const createConfiguredApp = async (): Promise<express.Application> => {
     throw error;
   }
 };
+
+// Graceful shutdown
+process.on('SIGINT', () => {
+  stopTokenManager();
+  process.exit();
+});
+
+process.on('SIGTERM', () => {
+  stopTokenManager();
+  process.exit();
+});
 
 // 📤 Export a default configured app instance
 let configuredApp: express.Application | null = null;

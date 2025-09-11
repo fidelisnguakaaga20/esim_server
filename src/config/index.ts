@@ -21,4 +21,15 @@ export const configs = {
   CDK_DEFAULT_REGION: process.env.CDK_DEFAULT_REGION,
   AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
   AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
+
+  // auth credentials
+  ESIM_ZETEXA_EMAIL: process.env.ESIM_ZETEXA_EMAIL || '',
+  ESIM_ZETEXA_PASSWORD: process.env.ESIM_ZETEXA_PASSWORD || '',
+
+  ZETEXA_ACCESS_TOKEN: process.env.ZETEXA_ACCESS_TOKEN || '',
+
+  // token refresh policy
+  TOKEN_REFRESH_AFTER_DAYS: Number(process.env.TOKEN_REFRESH_AFTER_DAYS) || 9,
+  TOKEN_EXPIRY_DAYS: Number(process.env.TOKEN_EXPIRY_DAYS) || 10,
+  TOKEN_REFRESH_RETRY_HOURS: Number(process.env.TOKEN_REFRESH_RETRY_HOURS) || 1,
 };

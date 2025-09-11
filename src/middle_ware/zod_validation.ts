@@ -6,7 +6,6 @@ import { ZodError } from 'zod';
 export const validate = (schema: ZodSchema<any>) => {
   return (req: Request, res: Response, next: NextFunction) => {
     try {
-      console.log(req.body, 'req.body');
       schema.parse(req.body);
       next();
     } catch (error: any) {

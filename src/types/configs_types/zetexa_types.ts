@@ -11,7 +11,9 @@ export interface AuthCredentials {
 }
 
 export interface TokenResponse {
-  token: string;
+  success: boolean;
+  message?: string;
+  session_token: string;
   expiresIn?: number;
   refreshToken?: string;
 }
@@ -29,4 +31,19 @@ export interface Package {
   price: number;
   validity: number;
   data: string;
+}
+
+export interface Region {
+  id: string;
+  name: string;
+  country_code: string;
+}
+
+export interface AuthLoginResponse {
+  data: {
+    success: boolean;
+    message?: string;
+    token?: string;
+    expiresIn?: number;
+  };
 }
