@@ -1,3 +1,7 @@
+import { configs } from '../config';
+
+const { COMPANY_NAME } = configs;
+
 export const otp_email_template = (
   name: string,
   otp: string,
@@ -37,7 +41,7 @@ export const otp_email_template = (
     </tr>
     <tr>
       <td style="background-color:#f9fafb;padding:15px;text-align:center;font-size:12px;color:#999;">
-        &copy; ${new Date().getFullYear()} Your Company. All rights reserved.
+        &copy; ${new Date().getFullYear()} ${COMPANY_NAME}. All rights reserved.
       </td>
     </tr>
   </table>

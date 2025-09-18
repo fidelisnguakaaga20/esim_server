@@ -3,42 +3,65 @@ import dotenv from 'dotenv';
 import { connect_db } from './src/config/db.js';
 import { server_app } from './src/app.js';
 import { configs } from './src/config/index.js';
+import { stopTokenManager } from './src/jobs/token_manager.js';
+
+dotenv.config();
 
 const app = express();
 
+export const createApp = async (): Promise<express.Application> => {
+  // Connect to database
+  await connect_db();
+
+  // Setup your Express app
+  await server_app(app);
+
+  return app;
+};
+
+// Graceful shutdown
+process.on('SIGINT', () => {
+  stopTokenManager();
+  process.exit();
+});
+
+process.on('SIGTERM', () => {
+  stopTokenManager();
+  process.exit();
+});
+
+// 🚀 For local development (same as your original code)
 const StartServer = async () => {
   const { PORT } = configs;
   const port = '4700';
 
-  dotenv.config();
+  try {
+    // Use the same createApp function
+    const configuredApp = await createApp();
 
-  await connect_db();
-
-  await server_app(app);
-
-  app
-    .listen(PORT || port, () => {
-      console.log(`listening to port ${PORT}`);
-    })
-    .on('error', (err) => {
-      console.log(err);
-      process.exit();
-    });
+    configuredApp
+      .listen(PORT || port, () => {
+        console.log(`🚀 Server listening on port ${PORT || port}`);
+      })
+      .on('error', (err) => {
+        console.log('❌ Server error:', err);
+        process.exit(1);
+      });
+  } catch (error) {
+    console.error('❌ Failed to start server:', error);
+    process.exit(1);
+  }
 };
 
-StartServer();
+export default app;
 
-// "start": "nodemon index.ts"
+if (import.meta.url === `file://${process.argv[1]}`) {
+  StartServer();
+}
 
-//   "scripts": {
-//     "test": "echo \"Error: no test specified\" && exit 1",
-//     "start": "nodemon --watch './' --ext ts --exec ts-node src/app.ts",
-//     "dev": "nodemon"
-//   },
-
-//  "scripts": {
-//     "dev": "nodemon --exec tsx ./src/server.ts",
-//     "start": "ts-node ./src/server.ts",
-//     "build": "tsc",
-//     "serve": "node ./dist/server.js"
-//   },
+// // ✅ Run only if executed directly (not when imported by Lambda)
+// if (require.main === module) {
+//   StartServer();
+// }
+// MONGODB_URI=mongodb+srv://Godfirst:joshua1212@nodeexpressproject.b2bha.mongodb.net/E_SIM?retryWrites=true&w=majority
+// MONGODB_URI=mongodb+srv://Envilon:EnvilonTechX2025@envilon.cg1maur.mongodb.net/E_SIM?retryWrites=true&w=majority

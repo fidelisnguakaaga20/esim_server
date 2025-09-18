@@ -16,7 +16,7 @@ export const generate_number_otp = async (): Promise<string> => {
  * Get OTP expiry timestamp (2 minutes from now)
  */
 export const otp_expired_time = async (): Promise<Date> => {
-  return new Date(Date.now() + 2 * 60 * 1000); // 2 minutes
+  return new Date(Date.now() + 1 * 60 * 1000);
 };
 
-export const otp_expired_min = 2;
+export const otp_expired_min = 1;

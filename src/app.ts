@@ -12,14 +12,18 @@ import v1_routes from './routes';
 import type { Request, Response, NextFunction } from 'express';
 import type { Application } from 'express';
 import { session_middleware } from './config/session';
+import { Buffer_To_Json } from './middle_ware/buffer_parser';
 
 export const server_app = async (app: Application) => {
+  app.use(Buffer_To_Json);
+
   app.use(express.json());
   app.use(express.json({ limit: '50mb' }));
   app.use(express.urlencoded({ extended: true }));
   app.use(cors({ origin: '*' }));
   app.use(bodyParser.json({ limit: '50mb' }));
   app.use(bodyParser.urlencoded({ extended: true }));
+
   app.use(fileUpload());
 
   app.use(session_middleware);

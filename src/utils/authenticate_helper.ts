@@ -1,8 +1,8 @@
-// src/utils/auth.ts
 import jwt from 'jsonwebtoken';
 import type { Request } from 'express';
+import { configs } from '../config';
 
-const JWT_SECRET = process.env.JWT_SECRET!;
+const { JWT_SECRET } = configs;
 
 export function createUserSessionAndToken(req: Request, user: any) {
   const token = jwt.sign({ userId: user._id, email: user.email }, JWT_SECRET, {
