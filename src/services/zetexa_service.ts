@@ -7,7 +7,10 @@ import type {
   Country,
   Package,
   Region,
+  ResellerBalanceResponse,
   TokenResponse,
+  ZetexaOrderRequest,
+  ZetexaOrderResponse,
 } from '../types/configs_types/zetexa_types';
 
 const { ESIM_THIRD_PARTY, TIMEOUT, RETRIES, TOKEN_EXPIRY_DAYS } = configs;
@@ -100,7 +103,6 @@ export class ZetexaService {
     // if (!this.isAuthenticated()) {
     //   throw new Error('Not authenticated with Zetexa');
     // }
-    console.log(credentials, 'joshua ejike');
 
     await this.getValidToken(credentials);
 
@@ -143,6 +145,54 @@ export class ZetexaService {
     await this.getValidToken(credentials);
 
     const response = await this.http.instance.get<Region[]>('/v2/Regions-List');
+    return response.data;
+  }
+
+  async createOrder(
+    credentials: AuthCredentials,
+    orderData: ZetexaOrderRequest
+  ): Promise<ZetexaOrderResponse> {
+    // Ensure we have a valid token
+    await this.getValidToken(credentials);
+
+    console.log(orderData, 'orderData___orderData');
+
+    // Send request
+    const response = await this.http.instance.post<ZetexaOrderResponse>(
+      '/v1/Create-Order',
+      orderData
+    );
+
+    console.log(response.data, 'response');
+
+    if (!response.data.success) {
+      throw new Error(response.data.message || 'Failed to create Zetexa order');
+    }
+
+    return response.data;
+  }
+
+  async resellerBalance(
+    credentials: AuthCredentials
+  ): Promise<ResellerBalanceResponse> {
+    // Ensure we have a valid token
+    await this.getValidToken(credentials);
+
+    console.log(credentials, 'season of work');
+
+    // Send request
+    const response = await this.http.instance.post<ResellerBalanceResponse>(
+      '/v1/Reseller-Balance'
+    );
+
+    console.log(response.data, 'response.data___response.data');
+
+    if (!response.data.success) {
+      throw new Error(
+        response.data.message || 'Failed to return Resellers balance'
+      );
+    }
+
     return response.data;
   }
 

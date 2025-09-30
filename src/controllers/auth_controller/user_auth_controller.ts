@@ -1,12 +1,8 @@
 import type { Request, Response } from 'express';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
 import { UserModel } from '../../models/users';
 import { StatusCodes } from 'http-status-codes';
-import { configs } from '../../config';
 import { createUserSessionAndToken } from '../../utils/authenticate_helper';
-
-const JWT_SECRET = configs.JWT_SECRET || 'your_jwt_secret';
 
 export const register_user = async (req: Request, res: Response) => {
   const { email, password, first_name, last_name } = req.body;

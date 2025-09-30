@@ -22,6 +22,14 @@ const {
   ESIM_THIRD_PARTY,
   TIMEOUT,
   RETRIES,
+  ESIM_ZETEXA_EMAIL,
+  ESIM_ZETEXA_PASSWORD,
+  ZETEXA_ACCESS_TOKEN,
+  TOKEN_REFRESH_AFTER_DAYS,
+  TOKEN_EXPIRY_DAYS,
+  TOKEN_REFRESH_RETRY_HOURS,
+  STRIPE_SECRET_KEY,
+  STRIPE_WEBHOOK_SECRET,
   // Remove AWS credentials from Lambda environment
 } = configs;
 
@@ -91,6 +99,14 @@ export class EsimApiStack extends cdk.Stack {
         // Performance settings
         TIMEOUT: TIMEOUT || '30000',
         RETRIES: RETRIES || '3',
+
+        ESIM_ZETEXA_EMAIL: ESIM_ZETEXA_EMAIL || '',
+        ESIM_ZETEXA_PASSWORD: ESIM_ZETEXA_PASSWORD || '',
+        ZETEXA_ACCESS_TOKEN: ZETEXA_ACCESS_TOKEN || '',
+        TOKEN_REFRESH_AFTER_DAYS: String(TOKEN_REFRESH_AFTER_DAYS || '8'),
+        TOKEN_EXPIRY_DAYS: String(TOKEN_EXPIRY_DAYS || '10'),
+        TOKEN_REFRESH_RETRY_HOURS: String(TOKEN_REFRESH_RETRY_HOURS || '1'),
+        STRIPE_WEBHOOK_SECRET: STRIPE_WEBHOOK_SECRET || '',
 
         // Lambda-specific
         PORT: '3000',

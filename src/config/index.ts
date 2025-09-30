@@ -32,4 +32,8 @@ export const configs = {
   TOKEN_REFRESH_AFTER_DAYS: Number(process.env.TOKEN_REFRESH_AFTER_DAYS) || 9,
   TOKEN_EXPIRY_DAYS: Number(process.env.TOKEN_EXPIRY_DAYS) || 10,
   TOKEN_REFRESH_RETRY_HOURS: Number(process.env.TOKEN_REFRESH_RETRY_HOURS) || 1,
+
+  // stripe credentials
+  STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY || '',
+  STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET || '',
 };

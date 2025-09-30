@@ -63,5 +63,12 @@ if (import.meta.url === `file://${process.argv[1]}`) {
 // if (require.main === module) {
 //   StartServer();
 // }
+
 // MONGODB_URI=mongodb+srv://Godfirst:joshua1212@nodeexpressproject.b2bha.mongodb.net/E_SIM?retryWrites=true&w=majority
 // MONGODB_URI=mongodb+srv://Envilon:EnvilonTechX2025@envilon.cg1maur.mongodb.net/E_SIM?retryWrites=true&w=majority
+
+// ESIM_ZETEXA_EMAIL=info@envilontechx.com
+// ESIM_ZETEXA_PASSWORD=Envilontechx@e51M
+
+// ESIM_ZETEXA_EMAIL=demo@zetexa.com
+// ESIM_ZETEXA_PASSWORD=@1Sim4Life

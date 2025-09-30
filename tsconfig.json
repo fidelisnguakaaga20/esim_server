@@ -46,6 +46,6 @@
     "moduleDetection": "force",
     "skipLibCheck": true
   },
-  "include": ["./**/*.ts"],
+  "include": ["./**/*.ts", "src/services/stripe_services"],
   "exclude": ["node_modules", "dist"]
 }

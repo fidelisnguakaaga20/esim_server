@@ -5,7 +5,8 @@ declare module 'express-session' {
     user: {
       id: any;
       email: string;
-      name: string;
+      first_name: string;
+      last_name: string;
     };
   }
 }

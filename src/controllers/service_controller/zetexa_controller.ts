@@ -1,13 +1,7 @@
 import type { Request, Response } from 'express';
 import { ZetexaService } from '../../services/zetexa_service';
 import { configs } from '../../config';
-
-function getCreds() {
-  return {
-    email: configs.ESIM_ZETEXA_EMAIL,
-    password: configs.ESIM_ZETEXA_PASSWORD,
-  };
-}
+import { getCreds } from '../../utils/get_cred';
 
 const zetexaService = new ZetexaService();
 
@@ -83,6 +77,8 @@ export class ZetexaController {
 
       const { country_code, min_price, max_price } = req.query;
 
+      console.log(req.query, 'notidkd');
+
       if (!country_code || !min_price || !max_price) {
         res.status(400).json({
           error: 'country_code, min_price, and max_price are required',
@@ -101,6 +97,30 @@ export class ZetexaController {
     } catch (error: any) {
       console.error('Error fetching packages:', error.message);
       res.status(500).json({ error: 'Failed to fetch packages' });
+    }
+  }
+
+  static async createZetexaOrder(req: Request, res: Response) {
+    try {
+      const creds = getCreds();
+      const order = await zetexaService.createOrder(creds, req.body);
+      return res.json({ success: true, data: order });
+    } catch (error: any) {
+      return res
+        .status(500)
+        .json({ message: error.message || 'Failed to create Zetexa order' });
+    }
+  }
+
+  static async getResellerBalance(req: Request, res: Response) {
+    try {
+      const creds = getCreds();
+      const balance = await zetexaService.resellerBalance(creds);
+      return res.json({ success: true, data: balance });
+    } catch (error: any) {
+      return res.status(500).json({
+        message: error.message || 'Failed to return Resellers balance',
+      });
     }
   }
 
