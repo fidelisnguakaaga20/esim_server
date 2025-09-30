@@ -85,6 +85,7 @@ export class WebhookService {
           const order = await zetexaService.createOrder(creds, order_payload);
           console.log(order, 'order__ordersssss');
 
+          // Creating DB order
           const details_payload = {
             ...order_payload,
             paymentIntentId: pi.id,
