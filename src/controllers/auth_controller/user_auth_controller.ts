@@ -30,8 +30,13 @@ export const register_user = async (req: Request, res: Response) => {
 
     return res.status(StatusCodes.CREATED).json({
       message: 'User registered successfully',
-      data: { id: newUser._id },
       token,
+      data: {
+        id: newUser._id,
+        first_name: newUser.first_name,
+        last_name: newUser.last_name,
+        email: newUser.email,
+      },
     });
   } catch (error) {
     return res
@@ -45,24 +50,31 @@ export const login_user = async (req: Request, res: Response) => {
 
   try {
     const user: any = await UserModel.findOne({ email });
-    if (!user)
+    if (!user) {
       return res
         .status(StatusCodes.UNAUTHORIZED)
         .json({ message: 'Invalid credentials' });
+    }
 
     const isMatch = await bcrypt.compare(password, user.password);
 
-    if (!isMatch)
+    if (!isMatch) {
       return res
         .status(StatusCodes.UNAUTHORIZED)
         .json({ message: 'Invalid credentials' });
+    }
 
     const token = await createUserSessionAndToken(req, user);
 
     return res.status(StatusCodes.OK).json({
-      token,
-      data: req.session.user,
       message: 'success',
+      token,
+      data: {
+        id: user._id,
+        first_name: user.first_name,
+        last_name: user.last_name,
+        email: user.email,
+      },
     });
   } catch (error) {
     return res
